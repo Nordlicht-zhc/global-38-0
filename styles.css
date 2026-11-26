@@ -1,3 +1,113 @@
+/* World Cup invitational: a gold match ticket within the existing dark stadium. */
+.wc-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 0 0 28px;
+  padding: 26px 32px;
+  border: 1px solid #726342;
+  border-left: 5px solid #eac477;
+  border-radius: 12px;
+  background: #20241e;
+}
+.wc-banner h2 { margin: 8px 0; font-size: 28px; }
+.wc-banner p { margin: 0; color: var(--muted); line-height: 1.7; }
+.wc-tag { color: #eac477; font-size: 13px; }
+.wc-enter { background: #eac477; color: #18201a; border: 1px solid #eac477; white-space: nowrap; }
+.wc-enter:hover { background: #f6d998; color: #18201a; }
+.wc-dialog {
+  width: min(1160px, calc(100% - 32px));
+  max-width: 1160px;
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid #726342;
+  border-radius: 16px;
+  overflow-y: auto;
+}
+.wc-dialog::backdrop { background: rgba(0, 0, 0, .8); }
+body:has(.wc-dialog[open]) { overflow: hidden; }
+.wc-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 28px;
+  background: #121d20;
+  border-bottom: 1px solid var(--line);
+}
+.wc-header h2 { margin: 6px 0 0; font-size: 26px; }
+.wc-body { padding: 28px; }
+.wc-body p { line-height: 1.7; max-width: 78ch; }
+.wc-muted { color: var(--muted); font-size: 14px; }
+.wc-event-note { color: #eac477; font-size: 14px; }
+.wc-warning { padding: 14px; color: #ffd49a; border: 1px solid #ad7c41; border-radius: 8px; }
+.wc-section-title { margin: 0 0 12px; font-size: 22px; }
+.wc-nations { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 24px 0; }
+.wc-nation {
+  display: grid;
+  text-align: left;
+  gap: 10px;
+  padding: 18px;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.wc-nation strong { font-size: 20px; }
+.wc-nation:hover { border-color: #a5b8b5; }
+.wc-nation.selected { border-color: #eac477; background: #2c2c20; box-shadow: inset 0 0 0 1px #eac477; }
+.wc-code { color: #eac477; font-size: 13px; font-weight: 700; }
+.wc-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.wc-selection-actions { position: sticky; bottom: 0; z-index: 1; padding: 16px 0; background: var(--bg); border-top: 1px solid var(--line); }
+.wc-formation-field { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 18px 0; color: var(--muted); font-size: 14px; }
+.wc-formation-field select { min-width: 140px; max-width: 65%; padding: 10px; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+.wc-formation-pitch { display: flex; flex-direction: column; gap: 18px; padding: 20px 8px; border: 1px solid #446653; border-radius: 8px; background: repeating-linear-gradient(0deg, #172d27 0, #172d27 48px, #1a332c 48px, #1a332c 96px); }
+.wc-pitch-line { display: flex; justify-content: space-evenly; gap: 4px; }
+.wc-pitch-player { display: flex; flex-direction: column; align-items: center; min-width: 0; width: 18%; gap: 5px; text-align: center; }
+.wc-pitch-player strong { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid #eac477; border-radius: 50%; color: #eac477; background: #17201d; font-size: 12px; }
+.wc-pitch-player small { width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 10px; }
+.wc-qualifier { box-shadow: inset 3px 0 #78b598; }
+.wc-thirds { margin-top: 14px; }
+.wc-matchday { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 24px; margin-bottom: 28px; background: #20241e; border-left: 4px solid #eac477; }
+.wc-matchday h3 { margin: 8px 0; font-size: 26px; }
+.wc-matchday p { margin: 0; }
+.wc-columns { display: grid; grid-template-columns: 1.1fr 1fr; gap: 36px; }
+.wc-tactics { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
+.wc-tactics [aria-pressed="true"] { border-color: #eac477; color: #eac477; background: #2c2c20; }
+.wc-player-row { display: grid; grid-template-columns: 42px minmax(0, 1fr); align-items: center; gap: 10px; margin: 9px 0; }
+.wc-position { color: #eac477; font-size: 12px; font-weight: 700; }
+.wc-player-row select { min-width: 0; width: 100%; padding: 10px; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+.wc-table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; font-size: 14px; }
+.wc-table caption { text-align: left; color: #eac477; padding: 8px 0; font-weight: 700; }
+.wc-table :is(td, th) { padding: 8px; text-align: right; border-bottom: 1px solid var(--line); }
+.wc-table :is(td, th):first-child { text-align: left; }
+.wc-table th { color: var(--muted); font-size: 12px; font-weight: 500; }
+.wc-user { color: #eac477; background: rgba(234, 196, 119, .07); }
+.wc-latest, .wc-history { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); }
+.wc-fixture { margin: 0; padding: 8px 12px; border-bottom: 1px solid var(--line); font-size: 14px; }
+.wc-match-setup { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; }
+.wc-opponent { margin: -10px 0 24px; padding: 12px 16px; color: var(--muted); background: var(--panel); border-radius: 8px; font-size: 14px; }
+.wc-recap { padding: 20px; background: #2c2c20; border: 1px solid #726342; border-radius: 8px; }
+@media (max-width: 700px) {
+  .wc-banner, .wc-matchday { align-items: flex-start; flex-direction: column; padding: 22px; }
+  .wc-nations { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .wc-nation { padding: 14px; }
+  .wc-columns { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .wc-header { padding: 16px; align-items: flex-start; }
+  .wc-header h2 { font-size: 20px; }
+  .wc-header .wc-actions { justify-content: flex-end; }
+  .wc-header .btn { padding: 8px; font-size: 12px; }
+  .wc-body { padding: 18px; }
+  .wc-dialog { width: calc(100% - 16px); max-height: calc(100dvh - 16px); }
+  .wc-matchday h3 { font-size: 23px; }
+}
+
 :root {
   --bg: #090f10;
   --panel: #121d20;

@@ -668,7 +668,9 @@
   const translateDom = () => {
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     const nodes = [];
-    while (walker.nextNode()) nodes.push(walker.currentNode);
+    while (walker.nextNode()) {
+      if (!walker.currentNode.parentElement?.closest("[data-g38-localized]")) nodes.push(walker.currentNode);
+    }
     nodes.forEach((node) => {
       if (currentLang === "en") {
         if (!staticOriginals.has(node)) staticOriginals.set(node, node.nodeValue);
